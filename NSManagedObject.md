@@ -71,7 +71,7 @@ SuperRecord makes NSManagedObject deletion very simple
 Pokemon.findAll(context: managedObjectContext)
 ```
 
-### Find all Entities with matching one attribute
+### Find all Entities matching one attribute
 
 ```swift 
 // Assuming you have previously created 3 pokemon
