@@ -102,10 +102,10 @@ Pokemon.findAllWithPredicate(predicate, context: managedObjectContext)
 
 SuperRecord support different operation:
 - [Count] (#count)
-- [Sum] (#sum/min/max/avg)
-- [Max] (#sum/min/max/avg)
-- [Min] (#sum/min/max/avg)
-- [Avg] (#sum/min/max/avg)
+- [Sum] (#summinmaxavg)
+- [Max] (#summinmaxavg)
+- [Min] (#summinmaxavg)
+- [Avg] (#summinmaxavg)
 
 ### Count
 If you have to count all the entities or only entities matching a predicate in the context is made very simple and in an efficient way:
