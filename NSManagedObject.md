@@ -2,6 +2,7 @@
  - [Entity Creation](#entity-creation)
  - [Entity Deletion](#entity-deletion)
  - [Entity Search](#entity-search)
+ - [Entity Operation](#entity-operation)
 
 Assuming that you have the following class
 ```swift
@@ -74,7 +75,7 @@ Pokemon.findAll(context: managedObjectContext)
 ### Find all Entities matching one attribute
 
 ```swift 
-// Assuming you have previously created 3 pokemon
+// Assuming you have previously created 4 pokemon
 // Charmender -> Fire
 // Charmeleon -> Fire
 // Charizard -> Fire
@@ -96,3 +97,57 @@ var predicate = NSPredicate (format: "level == %d", 36)
 Pokemon.findAllWithPredicate(predicate, context: managedObjectContext)
 //Returns [Charizard]
 ```
+
+# Entity Operation
+
+SuperRecord support different operation:
+- [Count] (#count)
+- [Sum] (#sum/min/max/avg)
+- [Max] (#sum/min/max/avg)
+- [Min] (#sum/min/max/avg)
+- [Avg] (#sum/min/max/avg)
+
+### Count
+If you have to count all the entities or only entities matching a predicate in the context is made very simple and in an efficient way:
+
+```swift 
+// Assuming you have previously created 4 pokemon
+// Charmender -> Fire
+// Charmeleon -> Fire
+// Charizard -> Fire
+// Blastoise -> Water
+Pokemon.count(context: context, error: nil) 
+// 4
+
+let levelPredicate = NSPredicate(format: "level >= 36");
+Pokemon.count(context: context, predicate: levelPredicate!,  error: nil)
+// 2
+
+```
+
+### Sum/Min/Max/Avg
+
+Even if arithmetic operation aren't the main goal of CoreData, with SuperRecord you can compute the sum/min/max/avg of one or more field of an entity. 
+
+```swift
+// Assuming you have previously created 4 pokemon
+// Charmender -> Level 1
+// Charmeleon -> Level 16
+// Charizard -> Level 36
+// Blastoise -> Level 36
+Pokemon.sum(context:managedObjectContext, fieldName: "level")
+// 89
+Pokemon.sum(context:managedObjectContext, fieldName: ["level", "id" ])
+// [89, 24]
+Pokemon.max(context:managedObjectContext, fieldName: "level")
+// 36
+Pokemon.min(context:managedObjectContext, fieldName: "level")
+// 1
+Pokemon.avg(context:managedObjectContext, fieldName: "level")
+// 22,25
+```
+Passing the field as a string the result is a Double, passing an [String] the result is a indexed array with the same order of the input strings.
+
+Soon more operation will be added and also the possibility of groupBy fields.
+
+
