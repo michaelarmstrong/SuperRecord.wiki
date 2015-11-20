@@ -17,5 +17,7 @@ SuperRecord consists of several Extensions to add MagicalRecord/ActiveRecord sty
 This wiki contains a description and usage examples for each method implemented by SuperRecord.
 
 ## Class extensions
+
 * [NSManagedObject](NSManagedObject)
 * [NSPredicate](NSPredicate)
+* [SuperCoreDataStack](SuperCoreDataStack)
